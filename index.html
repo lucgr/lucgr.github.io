@@ -3,203 +3,250 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lucas G-R - Personal Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Lucas Gether-Rønning — software engineer at Booking.com in Amsterdam, working in fintech. Previously DevOps at ASML; MSc Software Engineering, University of Amsterdam.">
+    <meta property="og:title" content="Lucas Gether-Rønning">
+    <meta property="og:description" content="Software engineer at Booking.com · Amsterdam. Fintech, DevOps background, developer experience.">
+    <meta property="og:type" content="profile">
+    <title>Lucas Gether-Rønning — Software Engineer</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --paper: #faf8f4;
+            --ink: #1c1a17;
+            --muted: #6b665e;
+            --faint: #9a948a;
+            --line: #e3ddd2;
+            --accent: #175e54;
+            --card: #ffffff;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --paper: #16150f;
+                --ink: #ece7dc;
+                --muted: #a79f92;
+                --faint: #7d7669;
+                --line: #2e2b23;
+                --accent: #5fb8a6;
+                --card: #1e1c16;
+            }
+        }
+        * { box-sizing: border-box; }
         body {
-            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
         }
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -2.75rem;
-            top: 0.5rem;
-            width: 1.25rem;
-            height: 1.25rem;
-            border-radius: 50%;
-            background-color: #4F46E5; /* indigo-600 */
-            border: 4px solid #F3F4F6; /* gray-100 */
+        .wrap { max-width: 44rem; margin: 0 auto; padding: 4.5rem 1.5rem 3rem; }
+        header { margin-bottom: 3.5rem; }
+        header img {
+            width: 5.5rem; height: 5.5rem; border-radius: 50%;
+            object-fit: cover; display: block; margin-bottom: 1.75rem;
+            border: 1px solid var(--line);
         }
-        .dark .timeline-item::before {
-            background-color: #818CF8; /* indigo-400 */
-            border: 4px solid #1F2937; /* gray-800 */
+        h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 600; font-size: 2.6rem; line-height: 1.12;
+            letter-spacing: -0.01em; margin: 0 0 0.6rem;
         }
+        .role { color: var(--muted); font-size: 1.05rem; margin: 0 0 1.4rem; }
+        .role strong { color: var(--accent); font-weight: 600; }
+        .links { display: flex; gap: 1.25rem; }
+        .links a {
+            color: var(--muted); text-decoration: none; font-size: 0.95rem;
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            border-bottom: 1px solid var(--line); padding-bottom: 0.15rem;
+            transition: color 0.15s, border-color 0.15s;
+        }
+        .links a:hover { color: var(--accent); border-color: var(--accent); }
+        section { margin-bottom: 3.25rem; }
+        h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.45rem; font-weight: 600; margin: 0 0 1.4rem;
+            padding-bottom: 0.55rem; border-bottom: 1px solid var(--line);
+        }
+        p { margin: 0 0 1rem; }
+        .about { font-size: 1.05rem; }
+        .timeline { border-left: 1px solid var(--line); padding-left: 1.6rem; margin-left: 0.35rem; }
+        .item { position: relative; margin-bottom: 2rem; }
+        .item:last-child { margin-bottom: 0; }
+        .item::before {
+            content: ''; position: absolute; left: calc(-1.6rem - 4.5px); top: 0.55rem;
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--paper); border: 2px solid var(--accent);
+        }
+        .item h3 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+        .org { color: var(--accent); font-weight: 500; margin: 0.1rem 0 0; }
+        .meta { color: var(--faint); font-size: 0.85rem; margin: 0.15rem 0 0.5rem; }
+        .item p:last-child { margin-bottom: 0; color: var(--muted); }
+        .skills { font-size: 0.9rem; }
+        .cards { display: grid; gap: 1rem; }
+        .card {
+            background: var(--card); border: 1px solid var(--line);
+            border-radius: 10px; padding: 1.25rem 1.4rem;
+        }
+        .card h3 { font-size: 1.02rem; font-weight: 600; margin: 0; }
+        .card .sub { color: var(--accent); font-weight: 500; margin: 0.1rem 0 0; }
+        .card p:last-child { margin-bottom: 0; color: var(--muted); }
+        .grade {
+            display: inline-block; font-size: 0.8rem; font-weight: 600;
+            color: var(--accent); border: 1px solid var(--accent);
+            border-radius: 999px; padding: 0.05rem 0.6rem; margin-left: 0.5rem;
+            vertical-align: middle; white-space: nowrap;
+        }
+        .certs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        @media (max-width: 560px) {
+            .wrap { padding-top: 3rem; }
+            h1 { font-size: 2.1rem; }
+            .certs { grid-template-columns: 1fr; }
+        }
+        footer {
+            border-top: 1px solid var(--line); padding-top: 1.5rem;
+            color: var(--faint); font-size: 0.88rem;
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+        }
+        footer a { color: var(--muted); }
     </style>
 </head>
-<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
-
-    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-4xl">
-        <!-- Header Section -->
-        <header class="text-center mb-12">
-            <img 
-                src="lucas_ams.jpeg" 
-                alt="Luc G.R. Profile Picture" 
-                class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-white dark:border-gray-800 shadow-lg object-cover"
-                onerror="this.onerror=null;this.src='https://placehold.co/128x128/E0E7FF/4F46E5?text=LGR';"
-            >
-            <h1 class="text-4xl sm:text-5xl font-bold text-indigo-600 dark:text-indigo-400">Lucas Gether-Rønning</h1>
-            <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">Software & DevOps Engineer</p>
-            <div class="mt-6 flex justify-center space-x-6">
-                <a href="https://github.com/lucgr" target="_blank" rel="noopener noreferrer" class="text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-300">
-                    <i class="fab fa-github fa-2x"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/lucasgetherr/" target="_blank" rel="noopener noreferrer" class="text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-300">
-                    <i class="fab fa-linkedin fa-2x"></i>
-                </a>
-            </div>
+<body>
+    <div class="wrap">
+        <header>
+            <img src="lucas_ams.jpeg" alt="Portrait of Lucas Gether-Rønning"
+                 onerror="this.onerror=null;this.src='https://placehold.co/128x128/E0E7FF/4F46E5?text=LGR';">
+            <h1>Lucas Gether-Rønning</h1>
+            <p class="role">Software Engineer at <strong>Booking.com</strong> · Amsterdam</p>
+            <nav class="links" aria-label="Profiles">
+                <a href="https://github.com/lucgr" target="_blank" rel="noopener noreferrer" aria-label="Lucas Gether-Rønning on GitHub"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
+                <a href="https://www.linkedin.com/in/lucasgetherr/" target="_blank" rel="noopener noreferrer" aria-label="Lucas Gether-Rønning on LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+            </nav>
         </header>
 
         <main>
-            <!-- About Me Section -->
-            <section id="about" class="mb-12">
-                <h2 class="text-3xl font-bold mb-6 border-b-2 border-indigo-500 pb-2">About Me</h2>
-                <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
-                    I am a passionate and driven engineer with a strong foundation in software engineering and DevOps principles. With a Master's in Software Engineering from the University of Amsterdam and a Bachelor's in Computer Science and Engineering from Eindhoven University of Technology, I have a solid academic background. My professional experience includes roles in DevOps, software development, and research, where I've built my skills in Python, GCP, CI/CD pipelines with GitHub Actions and Jenkins, and much more. I am always eager to learn and apply new technologies to solve complex problems and improve development workflows.
-                </p>
+            <section id="about">
+                <h2>About</h2>
+                <p class="about">I&rsquo;m a software engineer at Booking.com in Amsterdam, where I work in fintech. Before that I spent two years in DevOps at ASML, and finished a master&rsquo;s in Software Engineering at the University of Amsterdam with a thesis on developer experience in multi-repository setups. Most of my work sits somewhere between backend systems, infrastructure and developer tooling.</p>
             </section>
 
-            <!-- Experience Section -->
-            <section id="experience" class="mb-12">
-                <h2 class="text-3xl font-bold mb-8 border-b-2 border-indigo-500 pb-2">Experience</h2>
-                <div class="relative pl-10 border-l-2 border-gray-200 dark:border-gray-700">
-                    <!-- SUE -->
-                    <div class="timeline-item mb-10">
-                        <h3 class="text-xl font-semibold text-indigo-700 dark:text-indigo-300">Research Intern</h3>
-                        <p class="font-medium text-gray-600 dark:text-gray-400">SUE | Cloud Native Solutions</p>
-                        <p class="text-sm text-gray-500 dark:text-gray-500">Apr 2025 - Jul 2025 · 4 mos | Geldermalsen, Gelderland, Netherlands</p>
-                        <p class="mt-2 text-gray-700 dark:text-gray-300">Conducted my master thesis, focusing on repository architecture and relevant developer tooling. My research involved investigating multi-repo management strategies and tooling, and developing a proof-of-concept virtual monorepo-tool aimed at improving developer workflows and overall experience when working with distributed codebases.</p>
+            <section id="experience">
+                <h2>Experience</h2>
+                <div class="timeline">
+                    <div class="item">
+                        <h3>Software Engineer</h3>
+                        <p class="org">Booking.com</p>
+                        <p class="meta">Sep 2025 – Present · Amsterdam, Netherlands</p>
+                        <p>Working within fintech at Booking. Previously worked on data asset management in the Booking data exchange.</p>
                     </div>
-                    <!-- ASML -->
-                    <div class="timeline-item mb-10">
-                        <h3 class="text-xl font-semibold text-indigo-700 dark:text-indigo-300">DevOps Engineer</h3>
-                        <p class="font-medium text-gray-600 dark:text-gray-400">ASML</p>
-                        <p class="text-sm text-gray-500 dark:text-gray-500">Jul 2022 - Aug 2024 · 2 yrs 2 mos | Veldhoven, North Brabant, Netherlands · Hybrid</p>
-                        <p class="mt-2 text-gray-700 dark:text-gray-300">Skills: Github Actions · Python · DevOps · Google Cloud Platform (GCP) · Jenkins</p>
+                    <div class="item">
+                        <h3>Research Intern</h3>
+                        <p class="org">SUE | Cloud Native Solutions</p>
+                        <p class="meta">Apr 2025 – Jul 2025 · 4 mos · Geldermalsen, Netherlands</p>
+                        <p>Conducted my master&rsquo;s thesis, focusing on repository architecture and relevant developer tooling. My research involved investigating multi-repo management strategies and tooling, and developing a proof-of-concept virtual monorepo tool aimed at improving developer workflows and overall experience when working with distributed codebases.</p>
                     </div>
-                    <!-- Xccelerated -->
-                    <div class="timeline-item mb-10">
-                        <h3 class="text-xl font-semibold text-indigo-700 dark:text-indigo-300">DevOps Engineer</h3>
-                        <p class="font-medium text-gray-600 dark:text-gray-400">Xccelerated | Part of Xebia · Full-time</p>
-                        <p class="text-sm text-gray-500 dark:text-gray-500">Jun 2022 - Jun 2023 · 1 yr 1 mo | Hybrid</p>
-                        <p class="mt-2 text-gray-700 dark:text-gray-300">13-month program with a focus on cloud and devops integrating learning with working at ASML. The program kicked off with a training, where we focused on topics like writing deployable code, DevOps Principles, Cloud Engineering on GCP, Containers and Kubernetes. After this, I received 1 day of training a week on various topics while working at ASML.</p>
-                        <p class="mt-2 text-gray-700 dark:text-gray-300">Skills: Python · Google Cloud Platform (GCP) · Go · Terraform</p>
+                    <div class="item">
+                        <h3>DevOps Engineer</h3>
+                        <p class="org">ASML</p>
+                        <p class="meta">Jul 2022 – Aug 2024 · 2 yrs 2 mos · Veldhoven, Netherlands · Hybrid</p>
+                        <p>DevOps engineer in ASML&rsquo;s MX Innovation Hub, building and maintaining CI/CD pipelines and cloud infrastructure supporting lithography software teams.</p>
+                        <p class="skills">Skills: GitHub Actions · Python · DevOps · Google Cloud Platform (GCP) · Jenkins</p>
                     </div>
-                     <!-- Poseidon Capital -->
-                    <div class="timeline-item mb-10">
-                        <h3 class="text-xl font-semibold text-indigo-700 dark:text-indigo-300">Software Developer</h3>
-                        <p class="font-medium text-gray-600 dark:text-gray-400">Poseidon Capital</p>
-                        <p class="text-sm text-gray-500 dark:text-gray-500">Jun 2021 - Jan 2022 · 8 mos</p>
+                    <div class="item">
+                        <h3>DevOps Engineer</h3>
+                        <p class="org">Xccelerated | Part of Xebia · Full-time</p>
+                        <p class="meta">Jun 2022 – Jun 2023 · 1 yr 1 mo · Hybrid</p>
+                        <p>13-month program with a focus on cloud and DevOps integrating learning with working at ASML. The program kicked off with a training, where we focused on topics like writing deployable code, DevOps principles, Cloud Engineering on GCP, Containers and Kubernetes. After this, I received 1 day of training a week on various topics while working at ASML.</p>
+                        <p class="skills">Skills: Python · Google Cloud Platform (GCP) · Go · Terraform</p>
                     </div>
-                    <!-- EuFlex Technificent -->
-                    <div class="timeline-item mb-10">
-                        <h3 class="text-xl font-semibold text-indigo-700 dark:text-indigo-300">Student Mentor</h3>
-                        <p class="font-medium text-gray-600 dark:text-gray-400">EuFlex Technificent</p>
-                        <p class="text-sm text-gray-500 dark:text-gray-500">Sep 2020 - Jun 2021 · 10 mos | Eindhoven, North Brabant, Netherlands</p>
-                        <p class="mt-2 text-gray-700 dark:text-gray-300">Student mentor for first year students of Computer Science and Engineering</p>
+                    <div class="item">
+                        <h3>Software Developer</h3>
+                        <p class="org">Poseidon Capital</p>
+                        <p class="meta">Jun 2021 – Jan 2022 · 8 mos</p>
+                        <p>Part-time student role building a Python trading bot, including research into speeding it up with Cython.</p>
                     </div>
-                    <!-- ANSA Øst-Holland -->
-                    <div class="timeline-item">
-                        <h3 class="text-xl font-semibold text-indigo-700 dark:text-indigo-300">Information Officer - ANSA Øst-Holland</h3>
-                        <p class="font-medium text-gray-600 dark:text-gray-400">ANSA - Association of Norwegian Students Abroad</p>
-                        <p class="text-sm text-gray-500 dark:text-gray-500">Nov 2019 - Apr 2021 · 1 yr 6 mos</p>
+                    <div class="item">
+                        <h3>Student Mentor</h3>
+                        <p class="org">EuFlex Technificent</p>
+                        <p class="meta">Sep 2020 – Jun 2021 · 10 mos · Eindhoven, Netherlands</p>
+                        <p>Student mentor for first-year students of Computer Science and Engineering.</p>
+                    </div>
+                    <div class="item">
+                        <h3>Information Officer – ANSA Øst-Holland</h3>
+                        <p class="org">ANSA – Association of Norwegian Students Abroad</p>
+                        <p class="meta">Nov 2019 – Apr 2021 · 1 yr 6 mos</p>
                     </div>
                 </div>
             </section>
 
-            <!-- Education Section -->
-            <section id="education" class="mb-12">
-                <h2 class="text-3xl font-bold mb-6 border-b-2 border-indigo-500 pb-2">Education</h2>
-                <div class="space-y-6">
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-                        <h3 class="text-xl font-semibold text-indigo-700 dark:text-indigo-300">University of Amsterdam</h3>
-                        <p class="font-medium text-gray-600 dark:text-gray-400">Master of Science - MS, Software Engineering</p>
-                        <p class="text-sm text-gray-500 dark:text-gray-500">Aug 2024 - Jul 2025</p>
+            <section id="education">
+                <h2>Education</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h3>University of Amsterdam</h3>
+                        <p class="sub">MSc, Software Engineering</p>
+                        <p class="meta">Aug 2024 – Jul 2025</p>
                     </div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-                        <h3 class="text-xl font-semibold text-indigo-700 dark:text-indigo-300">Eindhoven University of Technology</h3>
-                        <p class="font-medium text-gray-600 dark:text-gray-400">Bachelor of Science - BS, Computer Science and Engineering</p>
-                        <p class="text-sm text-gray-500 dark:text-gray-500">Sep 2019 - Jul 2022</p>
-                        <p class="mt-2 text-gray-700 dark:text-gray-300">Activities and societies: Honors Academy. With minors in Security, and Game Design. Bachelor end project awarded an 8.0.</p>
+                    <div class="card">
+                        <h3>Eindhoven University of Technology</h3>
+                        <p class="sub">BSc, Computer Science and Engineering</p>
+                        <p class="meta">Sep 2019 – Jul 2022</p>
+                        <p>Honors Academy, with minors in Security and Game Design. Bachelor end project awarded an 8.0.</p>
                     </div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-                        <h3 class="text-xl font-semibold text-indigo-700 dark:text-indigo-300">Eindhoven University of Technology</h3>
-                        <p class="font-medium text-gray-600 dark:text-gray-400">Honors, Competitive Programming and Problem Solving</p>
-                        <p class="text-sm text-gray-500 dark:text-gray-500">Sep 2020 - Jul 2022</p>
-                        <p class="mt-2 text-gray-700 dark:text-gray-300">A 2-year program of 30 ECTS including lectures and activities related to the field of competitive programming, problem solving, and algorithms. Final year project about the implementation of a dynamic pathfinding algorithm inspired by A* and D* with the use of quad trees for optimization. Unity was used to visualize the active path and grid in a realistic indoor environment. Participation in EAPC 2019, 2020, and 2021, BAPC 2021, Google Hashcode 2021 and 2022.</p>
-                        <p class="mt-2 text-gray-700 dark:text-gray-300">Skills: Competitive Programming</p>
+                    <div class="card">
+                        <h3>Eindhoven University of Technology</h3>
+                        <p class="sub">Honors, Competitive Programming and Problem Solving</p>
+                        <p class="meta">Sep 2020 – Jul 2022</p>
+                        <p>A 2-year, 30 ECTS program in competitive programming, problem solving and algorithms. Final-year project on dynamic pathfinding inspired by A* and D*, using quad trees for optimisation, visualised in Unity. Competed in EAPC 2019–2021, BAPC 2021, and Google Hash Code 2021 and 2022.</p>
                     </div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-                        <h3 class="text-xl font-semibold text-indigo-700 dark:text-indigo-300">Oslo Cathedral School</h3>
-                        <p class="font-medium text-gray-600 dark:text-gray-400">High School Diploma, Natural Sciences</p>
-                        <p class="text-sm text-gray-500 dark:text-gray-500">2016 - 2019</p>
-                        <p class="mt-2 text-gray-700 dark:text-gray-300">Activities and societies: Model United Nations Katta. Specialization in Mathematics and Informatics.</p>
+                    <div class="card">
+                        <h3>Oslo Cathedral School</h3>
+                        <p class="sub">High School Diploma, Natural Sciences</p>
+                        <p class="meta">2016 – 2019</p>
+                        <p>Model United Nations; specialisation in Mathematics and Informatics.</p>
                     </div>
                 </div>
             </section>
 
-            <!-- Master's Thesis Section -->
-            <section id="thesis" class="mb-12">
-                <h2 class="text-3xl font-bold mb-6 border-b-2 border-indigo-500 pb-2">Master's Thesis</h2>
-                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-                    <div class="flex justify-between items-start flex-wrap">
-                        <div class="mb-2">
-                            <h3 class="text-xl font-semibold text-indigo-700 dark:text-indigo-300">An Abstraction Layer for Multi-Repositories: Investigating the Virtual Monorepo Approach</h3>
-                            <p class="text-sm text-gray-500 dark:text-gray-500">University of Amsterdam · July 2025</p>
-                        </div>
-                        <span class="bg-indigo-100 text-indigo-800 text-sm font-semibold ml-auto px-2.5 py-0.5 rounded dark:bg-indigo-900 dark:text-indigo-300 h-fit">Grade: 8.5</span>
-                    </div>
-                    <p class="mt-4 text-gray-700 dark:text-gray-300 leading-relaxed">
-                        Driven by a passion for improving Developer Experience (DevEx), my master's thesis delves into the prevalent challenges of multi-repository systems. It explores the trade-offs between multi-repo and monorepo architectures, addressing common developer pain points like fragmented workflows and high cognitive load.
-                    </p>
-                    <p class="mt-2 text-gray-700 dark:text-gray-300 leading-relaxed">
-                        The research proposes a "virtual monorepo" as a pragmatic solution, offering the unified workflow of a monorepo without the disruptive cost of a full migration. The core contribution is a conceptual framework defining the key characteristics of this approach. To validate this, I designed and implemented a proof-of-concept tool that acts as an abstraction layer, demonstrating a significant reduction in workflow complexity and overhead. The project confirms that a virtual monorepo is a valuable strategy for enhancing developer productivity in distributed codebases.
-                    </p>
+            <section id="thesis">
+                <h2>Master&rsquo;s Thesis</h2>
+                <div class="card">
+                    <h3>An Abstraction Layer for Multi-Repositories: Investigating the Virtual Monorepo Approach<span class="grade">Grade: 8.5</span></h3>
+                    <p class="meta">University of Amsterdam · July 2025</p>
+                    <p>Driven by a passion for improving Developer Experience (DevEx), my thesis explores the trade-offs between multi-repo and monorepo architectures, addressing developer pain points like fragmented workflows and high cognitive load.</p>
+                    <p>The research proposes a &ldquo;virtual monorepo&rdquo; as a pragmatic solution: the unified workflow of a monorepo without the disruptive cost of a full migration. I designed and implemented a proof-of-concept tool acting as an abstraction layer, demonstrating a significant reduction in workflow complexity and overhead.</p>
                 </div>
             </section>
 
-            <!-- Certifications Section -->
             <section id="certifications">
-                <h2 class="text-3xl font-bold mb-6 border-b-2 border-indigo-500 pb-2">Licenses & Certifications</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-                        <h3 class="text-lg font-semibold text-indigo-700 dark:text-indigo-300">Professional Scrum Master I</h3>
-                        <p class="text-sm text-gray-600 dark:text-gray-400">Scrum.org</p>
-                        <p class="text-xs text-gray-500 dark:text-gray-500">Issued May 2025</p>
+                <h2>Licenses &amp; Certifications</h2>
+                <div class="certs">
+                    <div class="card">
+                        <h3>Professional Scrum Master I</h3>
+                        <p class="sub">Scrum.org</p>
+                        <p class="meta">Issued May 2025</p>
                     </div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-                        <h3 class="text-lg font-semibold text-indigo-700 dark:text-indigo-300">GitHub Foundations</h3>
-                        <p class="text-sm text-gray-600 dark:text-gray-400">GitHub</p>
-                        <p class="text-xs text-gray-500 dark:text-gray-500">Issued Apr 2025 · Expires Apr 2028</p>
+                    <div class="card">
+                        <h3>GitHub Foundations</h3>
+                        <p class="sub">GitHub</p>
+                        <p class="meta">Issued Apr 2025 · Expires Apr 2028</p>
                     </div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-                        <h3 class="text-lg font-semibold text-indigo-700 dark:text-indigo-300">Google Cloud Certified - Associate Cloud Engineer</h3>
-                        <p class="text-sm text-gray-600 dark:text-gray-400">Google</p>
-                        <p class="text-xs text-gray-500 dark:text-gray-500">Issued Dec 2022 · Expires Dec 2025</p>
-                    </div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-                        <h3 class="text-lg font-semibold text-indigo-700 dark:text-indigo-300">Cloud Skills Boost: Perform Foundational Data, ML, and AI Tasks in Google Cloud</h3>
-                        <p class="text-sm text-gray-600 dark:text-gray-400">Google</p>
-                        <p class="text-xs text-gray-500 dark:text-gray-500">Issued Nov 2022</p>
-                    </div>
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-                        <h3 class="text-lg font-semibold text-indigo-700 dark:text-indigo-300">Google Cloud Big Data and Machine Learning Fundamentals</h3>
-                        <p class="text-sm text-gray-600 dark:text-gray-400">Coursera</p>
-                        <p class="text-xs text-gray-500 dark:text-gray-500">Issued Nov 2021</p>
+                    <div class="card">
+                        <h3>Google Cloud Certified – Associate Cloud Engineer</h3>
+                        <p class="sub">Google</p>
+                        <p class="meta">Issued Dec 2022 · Expires Sep 2027</p>
                     </div>
                 </div>
             </section>
         </main>
 
-        <!-- Footer -->
-        <footer class="text-center mt-12 py-6 border-t border-gray-300 dark:border-gray-700">
-            <p class="text-gray-500 dark:text-gray-400">&copy; 2025 Lucas Gether-Rønning. All Rights Reserved.</p>
+        <footer>
+            <span>&copy; 2026 Lucas Gether-Rønning</span>
+            <span>Amsterdam, Netherlands</span>
         </footer>
-
     </div>
-
 </body>
 </html>
