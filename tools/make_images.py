@@ -11,6 +11,7 @@ To change the picture everywhere:
 Generated files (do not edit by hand):
   og-image.png         1200x630 share card (photo + name + role)
   favicon-192.png      raster favicon fallback
+  favicon.ico          multi-size icon (what Google prefers)
   apple-touch-icon.png 180x180 home-screen icon
 
 The header photo, favicon.svg and structured-data image reference
@@ -104,5 +105,9 @@ def make_og_image():
 if __name__ == "__main__":
     make_og_image()
     make_icon(192, "favicon-192.png")
+    # Google's search favicon prefers a raster /favicon.ico; the SVG
+    # alone (with an external photo reference) may be ignored.
+    icon = Image.open(ROOT / "favicon-192.png")
+    icon.save(ROOT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
     make_icon(180, "apple-touch-icon.png")
-    print("Generated og-image.png, favicon-192.png, apple-touch-icon.png")
+    print("Generated og-image.png, favicon-192.png, favicon.ico, apple-touch-icon.png")
