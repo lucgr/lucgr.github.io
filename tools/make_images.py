@@ -11,7 +11,6 @@ To change the picture everywhere:
 Generated files (do not edit by hand):
   og-image.png         1200x630 share card (photo + name + role)
   favicon-192.png      raster favicon fallback
-  favicon.ico          multi-size icon (what Google prefers)
   apple-touch-icon.png 180x180 home-screen icon
 
 The header photo, favicon.svg and structured-data image reference
@@ -52,6 +51,21 @@ def font(candidates, size):
     return ImageFont.load_default()
 
 
+def fit_font(candidates, size, text, max_width):
+    """Largest font at or below size whose text fits max_width.
+
+    Font metrics differ between machines (DejaVu on Linux runners is
+    wider than Liberation), so fixed sizes can run under the photo.
+    """
+    probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    while size > 10:
+        f = font(candidates, size)
+        if probe.textlength(text, font=f) <= max_width:
+            return f
+        size -= 2
+    return font(candidates, size)
+
+
 def circle_photo(size):
     photo = Image.open(PHOTO).convert("RGB")
     photo = ImageOps.fit(photo, (size, size))
@@ -84,18 +98,18 @@ def make_og_image():
     draw.ellipse([760, 135, 1120, 495], outline=TEAL, width=6)
 
     x = 90
-    draw.text((x, 150), "Lucas Gether-", font=font(SERIF_CANDIDATES, 92), fill=INK)
-    draw.text((x, 255), "Rønning", font=font(SERIF_CANDIDATES, 92), fill=INK)
+    draw.text((x, 150), "Lucas Gether-", font=fit_font(SERIF_CANDIDATES, 92, "Lucas Gether-", 640), fill=INK)
+    draw.text((x, 255), "Rønning", font=fit_font(SERIF_CANDIDATES, 92, "Lucas Gether-", 640), fill=INK)
     draw.text(
         (x, 395),
         "Software Engineer at Booking.com",
-        font=font(SANS_BOLD_CANDIDATES, 40),
+        font=fit_font(SANS_BOLD_CANDIDATES, 40, "Software Engineer at Booking.com", 640),
         fill=TEAL,
     )
     draw.text(
         (x, 455),
         "Fintech · Amsterdam · MSc Software Engineering",
-        font=font(SANS_CANDIDATES, 34),
+        font=fit_font(SANS_CANDIDATES, 34, "Fintech · Amsterdam · MSc Software Engineering", 640),
         fill=MUTED,
     )
     draw.text((x, 545), "lucgr.github.io", font=font(SANS_CANDIDATES, 30), fill=MUTED)
@@ -105,9 +119,5 @@ def make_og_image():
 if __name__ == "__main__":
     make_og_image()
     make_icon(192, "favicon-192.png")
-    # Google's search favicon prefers a raster /favicon.ico; the SVG
-    # alone (with an external photo reference) may be ignored.
-    icon = Image.open(ROOT / "favicon-192.png")
-    icon.save(ROOT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
     make_icon(180, "apple-touch-icon.png")
-    print("Generated og-image.png, favicon-192.png, favicon.ico, apple-touch-icon.png")
+    print("Generated og-image.png, favicon-192.png, apple-touch-icon.png")
